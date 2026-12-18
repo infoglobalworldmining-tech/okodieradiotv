@@ -1,148 +1,80 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prayer Line International - Kumasi, Ghana & Worldwide</title>
+<title>Okodie Radio Online</title>
+<!-- LINK PREVIEW - SHOWS YOUR LOGO NOT TIINY THUNDER -->
+<meta property="og:title" content="Okodie Radio Online - TAP TO PLAY RADIO">
+<meta property="og:description" content="...A Smile on Every Face | Live Prayer, Word, Worship from Kumasi, Ghana">
+<meta property="og:image" content="https://i.postimg.cc/kMHJMDkt/Logo.jpg">
+<meta property="og:url" content="https://okodieradiotv.tiiny.site">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i.postimg.cc/kMHJMDkt/Logo.jpg">
+<!-- FAVICON - BROWSER TAB LOGO -->
+<link rel="icon" href="https://i.postimg.cc/kMHJMDkt/Logo.jpg">
+<link rel="apple-touch-icon" href="https://i.postimg.cc/kMHJMDkt/Logo.jpg">
 <style>
-body{margin:0;font-family:Georgia,serif;background:#fdf8f0;color:#0a1931}
-header{background:#fff;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;position:sticky;top:0;z-index:10}
-header h1{font-size:22px;margin:0;line-height:1.1}
-header p{font-size:14px;margin:0;color:#555}
-.hero{padding:30px 20px;background:#fff}
-.hero .label{color:#b08d2e;font-size:13px;letter-spacing:1.5px;font-weight:bold}
-.hero h2{font-size:38px;line-height:1.1;margin:10px 0}
-.hero p{font-size:18px;line-height:1.6;color:#333}
-.btn{display:block;text-align:center;padding:15px;margin:12px 0;border-radius:8px;text-decoration:none;font-weight:bold;font-size:18px}
-.btn-green{background:#1a7a3a;color:#fff}
-.btn-navy{background:#0a1931;color:#fff}
-.btn-outline{background:#fff;color:#0a1931;border:1px solid #aaa}
-.section{padding:30px 20px}
-.section .label{color:#b08d2e;font-size:13px;letter-spacing:1.5px;font-weight:bold}
-.section h2{font-size:30px;margin:10px 0;line-height:1.2}
-.section p{font-size:18px;line-height:1.6;color:#333}
-.card{background:#fff;padding:20px;border-radius:12px;margin:15px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.card .week{color:#b08d2e;font-weight:bold}
-.radio-box{background:#0a1931;color:#fff;padding:25px 20px;border-radius:12px;text-align:center}
-.radio-box h3{margin:0;font-size:22px}
-audio{width:100%;margin-top:15px}
-footer{background:#0a1931;color:#fff;padding:30px 20px}
-footer h3{color:#e8c87a;letter-spacing:1.5px;font-size:15px}
-footer a{color:#fff;text-decoration:none;display:block;margin:10px 0;font-size:17px}
-footer .muted{color:#aaa;font-size:14px}
-footer .verse{color:#e8c87a;font-style:italic;font-size:18px}
+body{margin:0;font-family:Arial;background:#f2f5f9;color:#0a1a3d;text-align:center;padding-bottom:90px}
+.hero{background:white;padding:18px 12px 5px}
+.logo{width:100%;max-width:380px;height:auto;display:block;margin:5px auto 0}
+.tag{font-style:italic;font-size:16px;margin:8px 0 0}
+.live{display:inline-block;background:#e60000;color:white;padding:8px 20px;border-radius:20px;font-weight:bold;margin:14px}
+.playbtn{display:block;margin:5px 20px;background:linear-gradient(90deg,#0a1a3d,#0097b2);color:white;padding:22px;border-radius:18px;text-decoration:none;font-size:24px;font-weight:bold;border:none;width:calc(100% - 40px);cursor:pointer;font-family:Arial}
+.playbtn.playing{background:linear-gradient(90deg,#e60000,#ff6600)}
+.playerbox{margin:15px 20px;background:white;padding:15px;border-radius:18px;display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 20px}
+.btn{padding:18px 10px;border-radius:16px;text-decoration:none;color:white;font-weight:bold;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;font-family:Arial}
+.prayer{background:#4CAF50}.whatsapp{background:#075E54}.programs{background:#ff9900}.donate{background:#e60000}
+.aboutbtn{background:#0a1a3d}.founderbtn{background:#0097b2}
+.install{display:block;margin:5px 20px;background:#000;color:white;padding:18px;border-radius:16px;font-weight:bold;font-size:17px;border:2px solid #ff9900;cursor:pointer;width:calc(100% - 40px);font-family:Arial}
+.infobox{background:white;margin:15px 20px;padding:18px;border-radius:18px;text-align:left;font-size:14px;line-height:1.6;color:#333;display:none}
+.infobox h3{color:#0a1a3d;text-align:center;margin-top:0}
+.infobox.show{display:block}
+.closebtn{display:block;margin:10px auto 0;background:#e60000;color:white;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;cursor:pointer}
+/* COMMENTS - ONLY ADDITION */
+.tiiny-bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(90deg,#c86dd7,#a855d6,#c86dd7);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;z-index:9999}
+.tiiny-bar .cbtn{background:rgba(255,255,255,0.25);color:white;border:none;padding:12px 26px;border-radius:14px;font-size:20px;font-weight:bold;cursor:pointer;font-family:Arial}
+.tiiny-bar .shared{color:white;font-size:19px}
+.comment-sheet{position:fixed;left:0;right:0;bottom:0;background:white;border-radius:20px 20px 0 0;padding:18px;text-align:left;z-index:10000;display:none;max-height:75vh;overflow-y:auto}
+.comment-sheet h3{margin:0;font-size:24px;color:#111}
+.comment-sheet h3 span{background:#eee;padding:2px 8px;font-size:16px;border-radius:4px}
+.comment-sheet .sub{color:#888;font-size:14px;margin:8px 0 15px}
+.comment-sheet input,.comment-sheet textarea{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #ddd;font-size:15px;box-sizing:border-box;font-family:Arial;background:#fafafa}
+.comment-sheet textarea{border:1.5px solid #a855d6}
+.writebtn{width:100%;background:white;color:#7b3fd6;border:1.5px solid #a855d6;padding:13px;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:6px}
+.one-comment{border:1px solid #eee;border-radius:12px;padding:12px;margin-top:12px}
+.one-comment b{font-size:15px;color:#111}
+.one-comment small{color:#999;display:block;font-size:13px;margin:2px 0 6px}
+.one-comment p{color:#333;font-size:15px;margin:0}
+.reply{color:#888;font-size:14px;text-align:right;display:block;margin-top:6px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:9998;display:none}
+.close-sheet{float:right;background:#f2f2f2;border:none;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
 </style>
 </head>
 <body>
 
-<header>
-<div><h1>Prayer Line International</h1><p>Kumasi, Ghana & Worldwide</p></div>
-<div style="font-size:28px;">☰</div>
-</header>
-
 <div class="hero">
-<div class="label">PRAYER LINE INTERNATIONAL • KUMASI, GHANA</div>
-<h2>A praying family gathered around God's Word.</h2>
-<p>Led by <b>Prophet Kwesi Opoku Kodie</b>, we are a welcoming Christian prayer group meeting every week to pray together, hear clear teaching from the Bible, and encourage one another — from Kumasi, Ghana to believers around the world.</p>
-<a class="btn btn-green" href="https://wa.me/233247122323?text=Hello%20Prayer%20Line%20International%2C%20I%20want%20to%20join%20PLI%20WhatsApp%20Group">Join PLI WhatsApp Group</a>
-<a class="btn btn-navy" href="https://okodieradiotv.pages.dev/">Listen to Okodie Radio</a>
-<a class="btn btn-outline" href="#give">Pay Member Dues</a>
-<p style="font-size:16px;">Call or WhatsApp: <b>0247 122 323</b> / <b>0247 728 397</b></p>
+<div style="background:#e60000;color:white;display:inline-block;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:13px;float:left;">LIVE - ON AIR</div>
+<div style="clear:both;"></div>
+<img src="https://i.postimg.cc/kMHJMDkt/Logo.jpg" alt="Okodie Radio" class="logo">
+<p class="tag">...A Smile on Every Face</p>
 </div>
 
-<div class="section">
-<div class="label">— WHO WE ARE</div>
-<h2>Led by Prophet Kwesi Opoku Kodie</h2>
-<p>Prophet Kwesi Opoku Kodie is the founder and head pastor of Prayer Line International. Based in Kumasi, Ghana, he leads believers in prayer, Bible teaching, and prophetic ministry across Ghana and around the world.</p>
-<p>God called Prophet Kwesi Opoku Kodie to build a praying family where everyday people can call on God with faith, hear His Word clearly, and walk in peace and purpose.</p>
-<p>Whether you are joining from Kumasi, another region in Ghana, or abroad, his heart is simple: to teach Scripture plainly, pray with believers through life's seasons, and raise men and women who hear God for themselves.</p>
-<a class="btn btn-outline" href="https://wa.me/233247122323?text=Hello%2C%20I%20want%20to%20send%20a%20Prayer%20Request">Send a Prayer Request</a>
-<div class="card" style="text-align:center;">
-<p style="font-size:20px;font-weight:bold;margin:5px 0;">Prophet Kwesi Opoku Kodie</p>
-<p style="font-size:16px;color:#666;margin:0;">Founder & Head Pastor • Prayer Line International</p>
-</div>
+<span class="live">LIVE ON AIR</span>
+
+<button id="playBtn" class="playbtn" onclick="showPlayer()">▶ TAP TO PLAY RADIO</button>
+<p id="status" style="color:#666;font-size:13px;margin:5px 0;">Tap above, then tap PLAY below - No Login Needed</p>
+
+<div id="casterBox" class="playerbox">
+<h3 style="margin:0 0 10px;color:#0a1a3d;">NOW PLAYING - TAP PLAY BELOW</h3>
+<div class="cstrEmbed" data-type="newStreamPlayer" data-publicToken="5a17cca5-ec7b-46b9-86ee-ed91cd09b87b" data-theme="light" data-color="6C2BDD" data-channelId="" data-rendered="false">
+<a href="https://www.caster.fm">Shoutcast Hosting</a> <a href="https://www.caster.fm">Stream Hosting</a> <a href="https://www.caster.fm">Radio Server Hosting</a></div>
+<script src="//cdn.cloud.caster.fm//widgets/embed.js"></script>
 </div>
 
-<div class="section">
-<div class="label">WEEKLY GATHERINGS</div>
-<h2>Scheduled Prayer Meetings</h2>
-<p>Pray with the family every week in Ghana GMT.</p>
-</div>
-
-<div class="radio-box">
-<div style="color:#e8c87a;font-size:13px;letter-spacing:1.5px;">ONLINE RADIO</div>
-<h3>Okodie Radio on Okodie Radio TV</h3>
-<p>Gospel, prayer, worship, and daily inspiration.</p>
-<button onclick="document.getElementById('radioPlayer').play()" style="background:#ffcc00;border:none;padding:14px 28px;border-radius:50px;font-weight:bold;font-size:18px;cursor:pointer;">▶️ TAP TO PLAY</button>
-<audio id="radioPlayer" controls preload="none">
-<source src="https://okodieradio.ismyradio.com/stream" type="audio/mpeg">
-</audio>
-<p style="font-size:14px;">Listen on our official site:<br><a href="https://okodieradiotv.pages.dev/" style="color:#ffcc00;">https://okodieradiotv.pages.dev/</a></p>
-</div>
-
-<div class="section">
-<div class="label">— WEEKLY SCHEDULE</div>
-<h2>When We Meet to Pray</h2>
-<p>Join any of our regular prayer sessions from your phone or computer. All times are listed in Ghana Time (GMT).</p>
-<p><a href="#schedule" style="color:#0a1931;font-weight:bold;">See full schedule & time zones →</a></p>
-<div class="card">
-<p style="font-weight:bold;margin:0;">Monday</p>
-<p style="color:#b08d2e;font-weight:bold;">6:00 AM – 6:45 AM GMT</p>
-<h3 style="font-size:24px;margin:5px 0;">Early Morning Prayer Call</h3>
-<p>A short, focused prayer to commit the new week, our families, and our work to God.</p>
-<p style="color:#666;">PLI International Group (WhatsApp) & Okodie Radio TV</p>
-<a href="https://okodieradiotv.pages.dev/" style="color:#0a1931;font-weight:bold;">Listen on Okodie Radio TV →</a>
-</div>
-<div class="card">
-<p style="font-weight:bold;margin:0;">Wednesday</p>
-<p style="color:#b08d2e;font-weight:bold;">8:00 PM – 9:30 PM GMT</p>
-<h3 style="font-size:24px;margin:5px 0;">Midweek Prayer Meeting</h3>
-<p>Join us for teaching, intercession and prophetic prayer in the middle of the week.</p>
-<p style="color:#666;">PLI International Group (WhatsApp) & Okodie Radio TV</p>
-<a href="https://okodieradiotv.pages.dev/" style="color:#0a1931;font-weight:bold;">Listen on Okodie Radio TV →</a>
-</div>
-</div>
-
-<div class="section">
-<div class="card">
-<p style="color:#666;">...through Scripture, peace in the heart, dreams, and quiet prayer.</p>
-</div>
-<div class="card">
-<div class="week">WEEK 3</div>
-<h3 style="font-size:24px;">Testing Every Word with the Bible</h3>
-<p>How to weigh prophetic impressions safely against Scripture so you avoid fear, confusion, or error.</p>
-</div>
-<p><b>Format:</b> Live Online Classes (with recordings) & In-Person Sessions in Kumasi. No previous Bible school experience is required.</p>
-<a class="btn btn-navy" href="https://wa.me/233247122323?text=Hello%2C%20I%20want%20to%20register%20for%20School%20of%20the%20Prophetic">View Full Syllabus & Register Interest</a>
-</div>
-
-<div class="section">
-<div class="label">— WHATSAPP FELLOWSHIP</div>
-<h2>PLI International Group</h2>
-<p>Join our WhatsApp fellowship for daily prayer, encouragement and updates.</p>
-<a class="btn btn-green" href="https://wa.me/233247122323?text=Hello%2C%20I%20want%20to%20join%20PLI%20International%20Group">Join PLI International Group</a>
-</div>
-
-<footer>
-<h3>CONNECT</h3>
-<a href="https://wa.me/233247122323">Join PLI International Group</a>
-<a href="https://okodieradiotv.pages.dev/">Listen Live on Okodie Radio TV</a>
-<a href="https://wa.me/233247122323?text=Hello%2C%20I%20want%20to%20send%20a%20Prayer%20Request">Send a Prayer Request</a>
-<a href="#prophetic">School of the Prophetic</a>
-<a href="#give" id="give">Pay Dues & Give</a>
-
-<h3>REACH US</h3>
-<p class="muted">EMAIL</p>
-<a href="mailto:Prayerlineinternational75@gmail.com">Prayerlineinternational75@gmail.com</a>
-<p class="muted">CALL OR WHATSAPP</p>
-<a href="tel:+233247122323">0247 122 323 (+233 24 712 2323)</a>
-<a href="tel:+233247728397">0247 728 397 (+233 24 772 8397)</a>
-<p class="muted">LOCATION</p>
-<p>Kumasi, Ghana & Online Worldwide</p>
-<hr style="border-color:#333;">
-<p style="color:#aaa;">© 2026 Prayer Line International. All rights reserved.</p>
-<p class="verse">"Pray without ceasing." — 1 Thessalonians 5:17</p>
-</footer>
-
-</body>
-</html>
+<script>
+function showPlayer(){
+  document.getElementById('casterBox').style.display = 'block';
+  document.getElementById('playBtn').innerHTML = '⏸ TAP TO HIDE PLAYER
